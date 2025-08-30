@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cyberbullying Detector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      max-width: 600px;
+      margin: auto;
+      background: #f4f4f4;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 1rem;
+      font-size: 1rem;
+    }
+    button {
+      padding: 0.7rem 1.5rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+      background: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #result {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Cyberbullying Detection</h2>
+  <p>Enter a comment or post to check for bullying:</p>
+  <textarea id="inputText" placeholder="Type something..."></textarea>
+  <button onclick="checkText()">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function checkText() {
+      const inputText = document.getElementById('inputText').value;
+      const resultDiv = document.getElementById('result');
+      resultDiv.textContent = "Checking...";
+
+      try {
+        const response = await fetch("http://localhost:8080/api/bully/predict", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ text: inputText })
+        });
+
+        const result = await response.text();
+        resultDiv.textContent = "Prediction: " + result;
+      } catch (err) {
+        resultDiv.textContent = "Error: " + err.message;
+        resultDiv.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
